@@ -28,15 +28,16 @@ build() {
 
   mkdir -p "$dir"
   cp "$binary" "${dir}/vohive"
+  cp "${ROOT}/uninstall.sh" "${dir}/uninstall.sh"
   cp "${ROOT}/packaging/install-offline.sh" "${dir}/install.sh"
   cp "${ROOT}/packaging/config.default.yaml" "${dir}/config.default.yaml"
   cp "${ROOT}/packaging/vohive.service" "${dir}/vohive.service"
   cp "${ROOT}/packaging/mcc-mnc-table.json" "${dir}/mcc-mnc-table.json"
   printf '%s\n' "$arch" > "${dir}/ARCH"
-  chmod 0755 "${dir}/vohive" "${dir}/install.sh"
+  chmod 0755 "${dir}/vohive" "${dir}/install.sh" "${dir}/uninstall.sh"
 
   {
-    for file in vohive install.sh config.default.yaml vohive.service mcc-mnc-table.json ARCH; do
+    for file in vohive install.sh uninstall.sh config.default.yaml vohive.service mcc-mnc-table.json ARCH; do
       printf '%s  %s\n' "$(hash "${dir}/${file}")" "$file"
     done
   } > "${dir}/SHA256SUMS"

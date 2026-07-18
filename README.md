@@ -121,6 +121,7 @@ amd64 机器将文件名替换为 `vohive-offline-v1.5.5-linux-amd64.run`。安�
 | 配置 | `/opt/vohive/config/config.yaml` |
 | 数据 | `/opt/vohive/data/` |
 | 日志 | `/opt/vohive/logs/` |
+| 卸载脚本 | `/opt/vohive/uninstall.sh` |
 | systemd unit | `/etc/systemd/system/vohive.service` |
 
 访问后台：
@@ -140,6 +141,30 @@ sudo journalctl -u vohive -f
 ```
 
 重新执行在线或离线安装器即可更新。安装器会保留现有 `config.yaml`，并把旧二进制备份为 `/opt/vohive/bin/vohive.bak`。
+
+交互卸载会询问是否同时清空配置、数据和日志，直接回车默认为保留：
+
+```bash
+sudo /opt/vohive/uninstall.sh
+```
+
+完全卸载并删除所有配置和数据：
+
+```bash
+sudo /opt/vohive/uninstall.sh --purge
+```
+
+自动化卸载并明确保留数据：
+
+```bash
+sudo /opt/vohive/uninstall.sh --keep-data
+```
+
+也可以直接在线执行卸载脚本：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/sdrpsps/vohive-oneclick/main/uninstall.sh | sudo sh -s -- --keep-data
+```
 
 ## 五、重新生成离线安装器
 

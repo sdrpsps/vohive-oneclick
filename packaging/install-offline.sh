@@ -30,7 +30,7 @@ esac
 PACKAGE_ARCH="$(tr -d '[:space:]' < "${SCRIPT_DIR}/ARCH")"
 [[ "${PACKAGE_ARCH}" == "${HOST_ARCH}" ]] || fail "安装包架构为 ${PACKAGE_ARCH}，当前系统为 ${HOST_ARCH}"
 
-for asset in vohive mcc-mnc-table.json config.default.yaml vohive.service SHA256SUMS; do
+for asset in vohive uninstall.sh mcc-mnc-table.json config.default.yaml vohive.service SHA256SUMS; do
   [[ -f "${SCRIPT_DIR}/${asset}" ]] || fail "安装包缺少 ${asset}"
 done
 
@@ -73,6 +73,7 @@ if [[ -f "${BIN_PATH}" ]]; then
 fi
 
 install -m 0755 "${SCRIPT_DIR}/vohive" "${BIN_PATH}"
+install -m 0755 "${SCRIPT_DIR}/uninstall.sh" "${VOHIVE_DIR}/uninstall.sh"
 install -m 0644 "${SCRIPT_DIR}/mcc-mnc-table.json" "${DATA_DIR}/mcc-mnc-table.json"
 
 if [[ ! -f "${CONFIG_PATH}" ]]; then

@@ -15,12 +15,14 @@ These instructions apply to the entire repository.
 - Install under `/opt/vohive` and register `/etc/systemd/system/vohive.service`.
 - Preserve an existing `/opt/vohive/config/config.yaml` during reinstall or upgrade.
 - Back up an existing binary to `/opt/vohive/bin/vohive.bak` before replacement.
+- Install `/opt/vohive/uninstall.sh`. Interactive execution must ask whether to remove config, data, and logs, defaulting to preservation. Non-interactive execution and `--keep-data` must preserve them; `--purge` may remove them without prompting.
 - Never execute the README's modem VID/PID-changing AT commands from an installer. They modify hardware-persistent state and must remain an explicit manual operation.
 
 ## Repository map
 
 - `README.md`: user-facing VID/PID, online installation, offline installation, and maintenance instructions.
 - `install.sh`: POSIX-shell online bootstrap. It detects the CPU architecture, downloads the matching `.run` file, verifies the top-level SHA-256, installs dependencies, and executes the installer. GitHub Raw failures fall back to `ghfast.top`.
+- `uninstall.sh`: POSIX-shell uninstaller. It interactively asks whether to clear state, supports explicit `--keep-data` and `--purge`, and defaults to preserving state when non-interactive.
 - `packaging/install-offline.sh`: Bash systemd installer embedded in both offline packages.
 - `packaging/self-extract.sh`: POSIX-shell header prepended to each compressed payload.
 - `packaging/config.default.yaml`: default configuration installed only when no configuration exists.
@@ -33,7 +35,7 @@ These instructions apply to the entire repository.
 
 ## Shell and portability rules
 
-- `install.sh` and `packaging/self-extract.sh` must remain POSIX `sh` compatible.
+- `install.sh`, `uninstall.sh`, and `packaging/self-extract.sh` must remain POSIX `sh` compatible.
 - `packaging/install-offline.sh`, the builder, and tests may use Bash.
 - Do not add dependencies when standard shell tools are sufficient.
 - Do not hardcode developer-specific absolute paths. The build script must continue to require both binary paths as arguments.
@@ -49,6 +51,7 @@ Never modify a `.run` file or `checksums.txt` manually. Rebuild both architectur
 
 - either VoHive binary;
 - any file under `packaging/`;
+- `uninstall.sh`;
 - the version or generated filename format.
 
 Rebuild with explicit inputs:
@@ -71,6 +74,7 @@ Raw binaries are intentionally not tracked as separate files. For a packaging-on
 - Do not weaken checksum failures into warnings.
 - Keep the default configuration mode at `0600`, the binary at `0755`, and data/service files at `0644`.
 - Do not overwrite an existing user configuration.
+- Do not delete configuration, data, or logs without an affirmative interactive answer or the explicit `--purge` argument. Empty input, a negative answer, non-interactive execution, and `--keep-data` must preserve them.
 - Preserve rollback behavior when service restart or health verification fails.
 - Keep the default Web warning visible: the initial credentials are `admin / admin` and must be changed after login.
 - Treat `mcc-mnc-table.json` as a required runtime asset. It is operator metadata, not APN or modem firmware configuration.
