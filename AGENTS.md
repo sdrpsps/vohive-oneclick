@@ -40,6 +40,7 @@ These instructions apply to the entire repository.
 - Do not add dependencies when standard shell tools are sufficient.
 - Do not hardcode developer-specific absolute paths. The build script must continue to require both binary paths as arguments.
 - Quote paths and variables. Keep `set -eu` or `set -euo pipefail` enabled as appropriate.
+- The online bootstrap's temporary-directory signal traps must exit after `INT` or `TERM`; never clean the directory and then continue execution.
 - Online mode sets `VOHIVE_INSTALL_DEPS=1` and installs `socat`, `usbutils`, and `pciutils` with `apt-get`, `dnf`, or `yum`.
 - Direct execution of an offline `.run` file must not contact package repositories or any other network endpoint. It requires Bash, `awk`, `tail`, `tar`, `sha256sum`, and systemd; `socat`, `lsusb`, and `lspci` are optional tools that it only reports as missing.
 
@@ -53,6 +54,8 @@ Never modify a `.run` file or `checksums.txt` manually. Rebuild both architectur
 - any file under `packaging/`;
 - `uninstall.sh`;
 - the version or generated filename format.
+
+Do not rebuild or modify the `.run` files and `checksums.txt` for changes limited to `README.md`, `AGENTS.md`, the online `install.sh`, or tests. Those files are not part of the offline payload. Binary artifacts should change only when an embedded payload input or its packaging format actually changes.
 
 Rebuild with explicit inputs:
 

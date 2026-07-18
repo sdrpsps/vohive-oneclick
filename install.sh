@@ -48,7 +48,9 @@ esac
 
 FILE="vohive-offline-v${VERSION}-linux-${ARCH}.run"
 TMP_DIR=$(mktemp -d)
-trap 'rm -rf "$TMP_DIR"' EXIT INT TERM
+trap 'rm -rf "$TMP_DIR"' EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
 
 if [ -f "${SCRIPT_DIR}/${FILE}" ]; then
   INSTALLER="${SCRIPT_DIR}/${FILE}"

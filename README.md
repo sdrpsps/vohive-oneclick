@@ -83,10 +83,11 @@ curl -fsSL https://raw.githubusercontent.com/sdrpsps/vohive-oneclick/main/instal
 如果无法直连 GitHub，可以给第一条地址加上 `ghfast.top` 前缀：
 
 ```bash
-curl -fsSL https://ghfast.top/https://raw.githubusercontent.com/sdrpsps/vohive-oneclick/main/install.sh | sudo sh
+curl -fsSL https://ghfast.top/https://raw.githubusercontent.com/sdrpsps/vohive-oneclick/main/install.sh \
+  | sudo env VOHIVE_RAW_BASE=https://ghfast.top/https://raw.githubusercontent.com/sdrpsps/vohive-oneclick/main sh
 ```
 
-安装脚本下载后续 `.run` 文件和 `checksums.txt` 时，会先尝试直连；直连失败会自动改用 `ghfast.top`，因此不需要再传额外参数。`ghfast.top` 只代理 GitHub 文件，系统依赖仍由 Linux 自己的软件源下载。
+这条命令会让 `install.sh`、后续 `.run` 文件和 `checksums.txt` 全部通过 `ghfast.top` 下载。普通直连命令仍会在 GitHub Raw 下载失败时自动回退到 `ghfast.top`。`ghfast.top` 只代理 GitHub 文件，系统依赖仍由 Linux 自己的软件源下载。
 
 ## 三、离线一键安装
 
